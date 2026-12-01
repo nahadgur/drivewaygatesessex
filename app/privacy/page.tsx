@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   description:
     'How Driveway Gates Essex collects, uses, and shares your personal data under UK GDPR.',
   alternates: { canonical: `${siteConfig.url}/privacy/` },
-  robots: { index: true, follow: true },
+  robots: { index: false, follow: true },
 };
 
 const LAST_UPDATED = '16 July 2026';
