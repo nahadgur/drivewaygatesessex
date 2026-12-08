@@ -12,9 +12,10 @@ export function generateStaticParams() {
   return allCities.map((city) => ({ city: toSlug(city) }));
 }
 
-type Props = { params: { city: string } };
+type Props = { params: Promise<{ city: string }> };
 
-export function generateMetadata({ params }: Props): Metadata {
+export async function generateMetadata({ params: paramsPromise }: Props): Promise<Metadata> {
+  const params = await paramsPromise;
   const cityName = getCityBySlug(params.city);
 
   if (!cityName) {
@@ -48,7 +49,8 @@ export function generateMetadata({ params }: Props): Metadata {
   };
 }
 
-export default function Page({ params }: Props) {
+export default async function Page({ params: paramsPromise }: Props) {
+  const params = await paramsPromise;
   const cityName = getCityBySlug(params.city);
   if (!cityName) notFound();
   return <CityClient params={params} />;

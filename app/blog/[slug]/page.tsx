@@ -11,9 +11,10 @@ export function generateStaticParams() {
   return blogArticles.map((a) => ({ slug: a.slug }));
 }
 
-type Props = { params: { slug: string } };
+type Props = { params: Promise<{ slug: string }> };
 
-export function generateMetadata({ params }: Props): Metadata {
+export async function generateMetadata({ params: paramsPromise }: Props): Promise<Metadata> {
+  const params = await paramsPromise;
   const article = getArticleBySlug(params.slug);
 
   if (!article) {
@@ -45,7 +46,8 @@ export function generateMetadata({ params }: Props): Metadata {
   };
 }
 
-export default function Page({ params }: Props) {
+export default async function Page({ params: paramsPromise }: Props) {
+  const params = await paramsPromise;
   const article = getArticleBySlug(params.slug);
   if (!article) notFound();
   return <BlogArticleClient params={params} />;

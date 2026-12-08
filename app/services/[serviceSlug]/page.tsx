@@ -11,9 +11,10 @@ export function generateStaticParams() {
   return services.map((s) => ({ serviceSlug: s.slug }));
 }
 
-type Props = { params: { serviceSlug: string } };
+type Props = { params: Promise<{ serviceSlug: string }> };
 
-export function generateMetadata({ params }: Props): Metadata {
+export async function generateMetadata({ params: paramsPromise }: Props): Promise<Metadata> {
+  const params = await paramsPromise;
   const service = getServiceBySlug(params.serviceSlug);
   if (!service) {
     return {
@@ -46,7 +47,8 @@ export function generateMetadata({ params }: Props): Metadata {
   };
 }
 
-export default function Page({ params }: Props) {
+export default async function Page({ params: paramsPromise }: Props) {
+  const params = await paramsPromise;
   const service = getServiceBySlug(params.serviceSlug);
   if (!service) notFound();
   return <ServiceClient params={params} />;
